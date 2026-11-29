@@ -1,0 +1,28 @@
+---
+title: Deine Website bearbeiten, genau dort, wo du sie siehst
+description: Wie TinaCMS die Live-Seite zur Bearbeitungsfläche macht, damit Autoren Inhalte im Kontext ändern, statt Felder zu erraten.
+pubDate: 2026-02-11T09:00:00.000Z
+heroImage: /blog-placeholder-4.jpg
+---
+
+Die Lücke zwischen einem CMS-Formular und der Seite, die daraus entsteht, ist der Ort, an dem Fehler passieren. Du füllst ein Feld „Untertitel“ aus, speicherst und merkst erst dann, dass er zu lang war, an der falschen Stelle gelandet ist oder neben der Überschrift darüber holprig klingt. TinaCMS schließt diese Lücke, indem die Seite selbst zur Bearbeitungsfläche wird.
+
+## So funktioniert es
+
+Wenn du die Website mit dem TinaCMS-Dev-Server startest und `/admin` öffnest, blendet TinaCMS eine Seitenleiste neben deinen echten Seiten ein. Klicke auf ein verbundenes Inhaltselement, und das Formular für dieses Feld öffnet sich, wobei deine Änderungen beim Tippen auf der Seite erscheinen. Es gibt keine separate Vorschau zum Neuladen und keine gedankliche Zuordnung zwischen einem Feldnamen und der Stelle, an der er auftaucht.
+
+Die Verbindung zwischen einem Seitenelement und seinem Inhalt entsteht über ein einziges Attribut:
+
+```astro
+<h1 data-tina-field={tinaField(post, 'title')}>{post.title}</h1>
+```
+
+Dieses `data-tina-field` macht die Überschrift im Editor anklickbar. Du findest es in den Komponenten dieses Starters überall: an Titeln, Fließtext, Hero-Bildern und Datumsangaben.
+
+## Warum das für ein Team wichtig ist
+
+- **Autoren behalten den Überblick.** Sie bearbeiten das, was sie sehen, daher fallen Layout- und Längenprobleme sofort auf.
+- **Entwickler behalten die Kontrolle.** Die verfügbaren Felder und ihre Validierung stammen aus dem Schema, das du definiert hast, nicht aus dem, was jemand in ein Freitextfeld tippt.
+- **Reviews sind ehrlich.** Weil Bearbeitungen echte Inhaltsänderungen sind, wird genau das ausgeliefert, was du freigibst.
+
+Visuelle Bearbeitung ist nur die halbe Geschichte. Die Felder, die ein Redakteur sieht, werden aus deinem Inhaltsmodell erzeugt, und darum geht es im [nächsten Beitrag](/blog/content-modeling/).

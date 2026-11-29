@@ -1,0 +1,16 @@
+---
+/**
+ * `a` override for <TinaMarkdown>: internal links written in rich text
+ * (`[next post](/blog/content-modeling/)`) get the current locale prefix,
+ * so the same locale-neutral link works in every language.
+ */
+import { sanitizeHref } from '@tinacms/astro/sanitize';
+import { getLocale, localizeHref } from '../../i18n/utils';
+
+interface Props {
+	url?: string | null;
+}
+
+const href = localizeHref(sanitizeHref(Astro.props.url), getLocale(Astro));
+---
+<a href={href}><slot /></a>

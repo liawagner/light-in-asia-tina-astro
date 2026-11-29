@@ -56,8 +56,32 @@ export default defineConfig({
 	site: getSiteUrl(),
 	output: 'static',
 	adapter: await getAdapter(),
-	redirects: { '/home': '/' },
-	integrations: [mdx(), sitemap(), icon(), tina()],
+	// Internationalization — https://docs.astro.build/en/guides/internationalization/
+	// Keep `locales`/`defaultLocale` in sync with src/i18n/ui.ts.
+	// Every locale is prefixed (/en/…, /de/…), like next-intl's default
+	// `localePrefix: 'always'`. `/` itself is the on-demand src/pages/index.astro
+	// (cookie → Accept-Language → default), so Astro's own fixed redirect is off.
+	i18n: {
+		locales: ['en', 'de'],
+		defaultLocale: 'en',
+		routing: {
+			prefixDefaultLocale: true,
+			redirectToDefaultLocale: false,
+		},
+	},
+	// `home.mdx` is served at the locale root; keep `/en/home` etc. working.
+	redirects: { '/en/home': '/en/', '/de/home': '/de/' },
+	integrations: [
+		mdx(),
+		sitemap({
+			// `/` only redirects to a locale, so it doesn't belong in the sitemap
+			// (left in, it'd also be mis-tagged as the unprefixed `en` alternate).
+			filter: (page) => new URL(page).pathname !== '/',
+			i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } },
+		}),
+		icon(),
+		tina(),
+	],
 	build: {
 		// Inline the (~10 KiB) bundled CSS into a <style> in <head> instead of a
 		// separate render-blocking <link>. Astro's default ('auto') only inlines

@@ -1,22 +1,25 @@
 ---
-import Base from '../layouts/Base.astro';
-import TinaIsland from '@tinacms/astro/TinaIsland.astro';
-import PageBody from '../components/islands/PageBody.astro';
-import { getConfig, getPage } from '../lib/data';
-import { islands } from '../lib/islands';
+/**
+ * `/` → `/<locale>/`, picked per visitor — what next-intl's middleware did
+ * for the Next.js site. This is the only page rendered on demand (the
+ * adapter is already there for `/tina-island`); everything else stays static.
+ *
+ * Order: `LOCALE` cookie (set by the locale switcher) → browser
+ * Accept-Language (`Astro.preferredLocale`) → default locale.
+ */
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { defaultLocale, isLocale } from '../i18n/ui';
 
-const slug = 'home';
-const page = await getPage(slug);
-const data = page.data?.page;
-if (!data) return new Response('Not Found', { status: 404 });
-const config = (await getConfig()).data?.config ?? null;
+export const prerender = false;
+
+const fromCookie = Astro.cookies.get('LOCALE')?.value;
+const locale = isLocale(fromCookie)
+	? fromCookie
+	: isLocale(Astro.preferredLocale)
+		? Astro.preferredLocale
+		: defaultLocale;
+
+Astro.response.headers.set('Vary', 'Cookie, Accept-Language');
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+return Astro.redirect(getRelativeLocaleUrl(locale), 307);
 ---
-
-<Base
-	title={data.seoTitle || config?.seo?.title || 'TinaCMS + Astro'}
-	description={config?.seo?.description ?? 'Welcome to my website!'}
->
-	<TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug }} primary>
-		<PageBody data={data} />
-	</TinaIsland>
-</Base>

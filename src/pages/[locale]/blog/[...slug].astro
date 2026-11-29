@@ -1,0 +1,37 @@
+---
+import BlogPost from '../../../layouts/BlogPost.astro';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import BlogBody from '../../../components/islands/BlogBody.astro';
+import { getBlog, listBlogs } from '../../../lib/data';
+import { islands } from '../../../lib/islands';
+import { getLocale, locales } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+	const paths = await Promise.all(
+		locales.map(async (locale) =>
+			(await listBlogs(locale)).map((node) => ({ params: { locale, slug: node.slug } })),
+		),
+	);
+	return paths.flat();
+}
+
+const locale = getLocale(Astro);
+const slug = (Astro.params.slug ?? '').toString();
+const blog = await getBlog(slug, locale);
+const data = blog.data?.blog;
+if (!data) return new Response('Not Found', { status: 404 });
+
+const layoutProps = {
+	title: data.title ?? '',
+	description: data.description ?? '',
+	pubDate: data.pubDate ? new Date(data.pubDate) : new Date(),
+	updatedDate: data.updatedDate ? new Date(data.updatedDate) : undefined,
+	heroImage: data.heroImage ?? null,
+};
+---
+
+<BlogPost {...layoutProps}>
+	<TinaIsland name="blog" wrapper={islands.blog.wrapper} params={{ slug, locale }} primary>
+		<BlogBody data={data} />
+	</TinaIsland>
+</BlogPost>

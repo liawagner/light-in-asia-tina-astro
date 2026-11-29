@@ -8,8 +8,10 @@ export const BlogCollection: Collection = {
   path: "src/content/blog",
   format: "mdx",
   ui: {
+    // Files live in locale folders: `de/why-tinacms.mdx` → `/de/blog/why-tinacms`.
     router({ document }) {
-      return `/blog/${document._sys.filename}`;
+      const [locale, ...rest] = document._sys.breadcrumbs;
+      return `/${locale}/blog/${rest.join('/')}`;
     },
   },
   fields: [

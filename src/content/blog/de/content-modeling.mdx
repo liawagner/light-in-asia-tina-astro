@@ -1,0 +1,46 @@
+---
+title: Inhalte mit TinaCMS-Collections modellieren
+description: Definiere die Struktur deiner Inhalte einmal im TinaCMS-Schema und erhalte Bearbeitungsformulare, Validierung und eine typisierte API gratis dazu.
+pubDate: 2026-03-10T09:00:00.000Z
+updatedDate: 2026-05-20T09:00:00.000Z
+heroImage: /blog-placeholder-2.jpg
+---
+
+In TinaCMS ist dein Inhaltsmodell Code. Du beschreibst die Struktur eines Inhalts einmal im Verzeichnis `tina/`, und TinaCMS macht daraus drei Dinge auf einmal: die Bearbeitungsformulare für Autoren, die Validierung, die Inhalte sauber hält, und eine typisierte GraphQL-API, die deine Seiten abfragen.
+
+## Collections und Felder
+
+Eine Collection ordnet einen Inhaltstyp einem Ordner mit Dateien zu. Die Blog-Collection dieses Starters ist ein gutes Beispiel:
+
+```typescript
+export const BlogCollection = {
+  name: "blog",
+  label: "Blogs",
+  path: "src/content/blog",
+  format: "mdx",
+  fields: [
+    { type: "string", name: "title", label: "Title", isTitle: true, required: true },
+    { type: "string", name: "description", label: "Description" },
+    { type: "datetime", name: "pubDate", label: "Publication Date" },
+    { type: "image", name: "heroImage", label: "Hero Image" },
+    { type: "rich-text", name: "body", label: "Body", isBody: true },
+  ],
+};
+```
+
+Jedes Feld in der Editor-Seitenleiste stammt aus dieser Liste. Markiere ein Feld als `required`, und TinaCMS erzwingt es. Markiere eines als `isTitle`, und es wird zum Anzeigenamen des Dokuments. Markiere eines als `isBody`, und sein Inhalt wird zum Markdown-Body der Datei statt zum Frontmatter.
+
+## Feldtypen erledigen die Schwerarbeit
+
+TinaCMS bringt eine Vielzahl von Feldtypen mit, damit die Bearbeitung zu den Daten passt:
+
+- `string` und `rich-text` für Text, wobei Letzteres einen vollständigen WYSIWYG-Editor bietet.
+- `datetime`, `boolean` und `number` für strukturierte Werte, jeweils mit passender Eingabe.
+- `image` für Medien, verbunden mit deinem konfigurierten Asset-Speicher.
+- `object` und `reference` zum Verschachteln und zum Verknüpfen von Dokumenten untereinander.
+
+## Warum so modellieren
+
+Weil das Schema die Quelle der Wahrheit ist, können Formular, gespeicherte Datei und typisiertes Abfrageergebnis nie auseinanderlaufen. Füge der Collection ein Feld hinzu, und es erscheint in derselben Änderung im Editor, im Frontmatter der Datei und in den generierten Typen. Deine Redakteure bekommen Leitplanken, und du bekommst Inhalte, die sich ohne defensive Prüfungen überall sicher abfragen lassen.
+
+Sind deine Inhalte modelliert, stellt sich natürlich die Frage, wo sie eigentlich liegen. Die Antwort lautet: [in deinem Git-Repository](/blog/git-backed-content/).

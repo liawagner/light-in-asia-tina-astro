@@ -4,12 +4,18 @@ import { tinaField } from "@tinacms/astro/tina-field";
 import type { CmsConfig } from '../lib/data';
 import IconLink from "./IconLink.astro";
 import ThemeToggle from './ThemeToggle.astro';
+import LocaleSwitcher from './LocaleSwitcher.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLocale, localizeHref, useTranslations, type Locale } from '../i18n/utils';
 
 interface Props {
 	config?: CmsConfig | null;
+	locale?: Locale;
 }
 
 const { config } = Astro.props;
+const locale = Astro.props.locale ?? getLocale(Astro);
+const t = useTranslations(locale);
 const seo = config?.seo ?? null;
 const nav = (config?.nav ?? []).filter(item => item !== null);
 const contactLinks = (config?.contactLinks ?? []).filter(item => item !== null);
@@ -17,13 +23,16 @@ const contactLinks = (config?.contactLinks ?? []).filter(item => item !== null);
 
 <header class="fixed top-0 z-20 w-full border-b bg-background/50 backdrop-blur-xl">
 	<nav class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
-		<a href="/" class="flex items-center gap-2 font-semibold">
-			{seo?.logo && <img src={seo.logo} alt="Logo" width="32" height="32" data-tina-field={tinaField(seo, "logo")} />}
-			<span data-tina-field={seo ? tinaField(seo, "title") : undefined}>{seo?.title}</span>
-		</a>
+		<div class="flex items-center gap-2">
+			<LocaleSwitcher class="hidden lg:block" />
+			<a href={getRelativeLocaleUrl(locale)} class="flex items-center gap-2 font-semibold">
+				{seo?.logo && <img src={seo.logo} alt="Logo" width="32" height="32" data-tina-field={tinaField(seo, "logo")} />}
+				<span data-tina-field={seo ? tinaField(seo, "title") : undefined}>{seo?.title}</span>
+			</a>
+		</div>
 		<div class="hidden items-center gap-8 text-sm lg:flex">
 			{nav.map((item) => (
-				<a href={item.link} class="text-muted-foreground transition-colors hover:text-foreground" data-tina-field={tinaField(item, "title")}>{item.title}</a>
+				<a href={localizeHref(item.link, locale)} class="text-muted-foreground transition-colors hover:text-foreground" data-tina-field={tinaField(item, "title")}>{item.title}</a>
 			))}
 		</div>
 		<div class="flex items-center gap-3">
@@ -36,7 +45,7 @@ const contactLinks = (config?.contactLinks ?? []).filter(item => item !== null);
 			<button
 				id="mobile-menu-toggle"
 				type="button"
-				aria-label="Toggle navigation menu"
+				aria-label={t('Header.toggleMenu')}
 				aria-controls="mobile-menu-panel"
 				aria-expanded="false"
 				class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-[3px] outline-none lg:hidden"
@@ -54,7 +63,7 @@ const contactLinks = (config?.contactLinks ?? []).filter(item => item !== null);
 		<div class="mx-auto flex max-w-6xl flex-col px-6 py-4">
 			{nav.map((item) => (
 				<a
-					href={item.link}
+					href={localizeHref(item.link, locale)}
 					class="border-b border-border/50 py-3 text-sm text-muted-foreground transition-colors last:border-b-0 hover:text-foreground"
 					data-tina-field={tinaField(item, "title")}
 				>
@@ -67,7 +76,10 @@ const contactLinks = (config?.contactLinks ?? []).filter(item => item !== null);
 						<IconLink title={link.title} link={link.link} icon={link.icon} data-tina-field={tinaField(link, "title")} />
 					))}
 				</div>
-				<ThemeToggle />
+				<div class="flex items-center gap-1">
+					<LocaleSwitcher up />
+					<ThemeToggle />
+				</div>
 			</div>
 		</div>
 	</div>

@@ -38,6 +38,7 @@ pnpm dev
 - Collections for Pages, Blog, and global Config
 - Astro view transitions, SEO meta, OpenGraph, sitemap, and RSS
 - Icons via [`astro-icon`](https://github.com/natemoo-re/astro-icon) and the Tabler set
+- English/German i18n with Astro's built-in routing (`/en/…`, `/de/…`), locale switcher and browser-language redirect. See [INTERNATIONALIZATION.md](./INTERNATIONALIZATION.md)
 
 ## Deploying
 

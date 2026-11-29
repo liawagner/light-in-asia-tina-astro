@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import PageBody from '../../components/islands/PageBody.astro';
+import { getConfig, getPage, listPages } from '../../lib/data';
+import { islands } from '../../lib/islands';
+import { getLocale, locales } from '../../i18n/utils';
+
+export async function getStaticPaths() {
+	const paths = await Promise.all(
+		locales.map(async (locale) =>
+			(await listPages(locale))
+				.map((node) => node.slug)
+				.filter((slug) => slug !== 'home')
+				.map((slug) => ({ params: { locale, slug } })),
+		),
+	);
+	return paths.flat();
+}
+
+const locale = getLocale(Astro);
+const slug = (Astro.params.slug ?? '').toString();
+const page = await getPage(slug, locale);
+const data = page.data?.page;
+if (!data) return new Response('Not Found', { status: 404 });
+const config = (await getConfig(locale)).data?.config ?? null;
+---
+
+<Base
+	title={data.seoTitle || config?.seo?.title || 'TinaCMS + Astro'}
+	description={config?.seo?.description ?? 'Welcome to my website!'}
+>
+	<TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug, locale }} primary>
+		<PageBody data={data} />
+	</TinaIsland>
+</Base>

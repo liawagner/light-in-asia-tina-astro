@@ -15,7 +15,12 @@ export const PageCollection: Collection = {
 	path: 'src/content/page',
 	format: 'mdx',
 	ui: {
-		router: ({ document }) => `/${document._sys.filename}`,
+		// Files live in locale folders: `en/home.mdx` → `/en/`, `de/about.mdx` → `/de/about`.
+		router: ({ document }) => {
+			const [locale, ...rest] = document._sys.breadcrumbs;
+			const path = rest.join('/');
+			return path === 'home' || path === '' ? `/${locale}/` : `/${locale}/${path}`;
+		},
 	},
 	fields: [
 		{

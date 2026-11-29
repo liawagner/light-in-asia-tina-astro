@@ -14,10 +14,17 @@ import BlogBody from '../components/islands/BlogBody.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getBlog, getConfig, getPage } from './data';
+import { defaultLocale, isLocale, type Locale } from '../i18n/ui';
+
+/** Every island carries `locale` in its params (see `Base.astro` / pages). */
+export const islandLocale = (params: URLSearchParams): Locale => {
+	const value = params.get('locale');
+	return isLocale(value) ? value : defaultLocale;
+};
 
 export const islands: IslandRegistry = {
 	page: {
-		fetch: (_request, params) => getPage(params.get('slug') ?? 'home'),
+		fetch: (_request, params) => getPage(params.get('slug') ?? 'home', islandLocale(params)),
 		component: PageBody,
 		wrapper: { tag: 'main' },
 		propsFromData: (data) => ({
@@ -25,7 +32,7 @@ export const islands: IslandRegistry = {
 		}),
 	},
 	blog: {
-		fetch: (_request, params) => getBlog(params.get('slug') ?? ''),
+		fetch: (_request, params) => getBlog(params.get('slug') ?? '', islandLocale(params)),
 		component: BlogBody,
 		wrapper: { tag: 'article' },
 		propsFromData: (data) => ({
@@ -33,7 +40,7 @@ export const islands: IslandRegistry = {
 		}),
 	},
 	global: {
-		fetch: () => getConfig(),
+		fetch: (_request, params) => getConfig(islandLocale(params)),
 		component: Header,
 		wrapper: { tag: 'div' },
 		propsFromData: (data) => ({
@@ -41,7 +48,7 @@ export const islands: IslandRegistry = {
 		}),
 	},
 	'global-footer': {
-		fetch: () => getConfig(),
+		fetch: (_request, params) => getConfig(islandLocale(params)),
 		component: Footer,
 		wrapper: { tag: 'div' },
 		propsFromData: (data) => ({

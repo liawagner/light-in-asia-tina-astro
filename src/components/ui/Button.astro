@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { tv, type VariantProps } from 'tailwind-variants';
 import { cn } from '../../lib/cn';
+import { getLocale, localizeHref } from '../../i18n/utils';
 
 const button = tv({
 	base: "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] shrink-0",
@@ -32,10 +33,13 @@ type Props = VariantProps<typeof button> &
 
 const { variant, size, href, class: className, ...rest } = Astro.props;
 const classes = cn(button({ variant, size }), className);
+// Internal links get the current locale prefix (`/about` → `/de/about`),
+// like next-intl's <Link>. External URLs pass through untouched.
+const localizedHref = localizeHref(href, getLocale(Astro));
 ---
 
-{href ? (
-	<a href={href} class={classes} {...rest as HTMLAttributes<'a'>}><slot /></a>
+{localizedHref ? (
+	<a href={localizedHref} class={classes} {...rest as HTMLAttributes<'a'>}><slot /></a>
 ) : (
 	<button class={classes} {...rest as HTMLAttributes<'button'>}><slot /></button>
 )}

@@ -1,0 +1,32 @@
+---
+title: Deine Inhalte leben in Git
+description: Mit TinaCMS ist jede Bearbeitung ein Commit. Das bietet dir ein Git-basiertes CMS, was ein datenbankbasiertes nicht kann.
+pubDate: 2026-04-08T09:00:00.000Z
+heroImage: /blog-placeholder-5.jpg
+---
+
+Die entscheidende Weichenstellung bei TinaCMS ist, wo deine Inhalte gespeichert werden. Statt in einer gehosteten Datenbank liegen deine Inhalte als Markdown-, MDX- und JSON-Dateien in deinem Repository. Wenn ein Redakteur speichert, schreibt TinaCMS die Datei und committet sie. Diese eine Entscheidung prägt fast alles andere am Arbeitsablauf.
+
+## Was du gratis bekommst
+
+Weil deine Inhalte einfach Dateien unter Versionskontrolle sind, erben sie die Werkzeuge, denen du beim Code schon vertraust:
+
+- **Historie und Blame.** Jede Änderung hat einen Autor, einen Zeitstempel und einen Diff. Du siehst, wer eine Überschrift geändert hat, und machst es in Sekunden rückgängig.
+- **Branches und Vorschauen.** Entwirf eine Kampagne auf einem Branch, öffne einen Pull Request und prüfe das gerenderte Ergebnis in einer Deploy-Vorschau, bevor es die Produktion erreicht.
+- **Kein Lock-in.** Deine Inhalte sind portables Markdown. Wenn du TinaCMS je verlässt, liegen die Dateien direkt da, lesbar ohne Export.
+- **Eine Quelle der Wahrheit.** Code und Inhalte reisen gemeinsam, ein Deploy ist also immer ein konsistenter Schnappschuss von beidem.
+
+## Wie ein Speichervorgang abläuft
+
+Der Weg von der Bearbeitung zur Veröffentlichung ist kurz und nachvollziehbar:
+
+1. Ein Redakteur ändert ein Feld in der TinaCMS-Seitenleiste.
+2. TinaCMS schreibt den Wert in die zugrunde liegende Datei.
+3. Die Änderung wird in Git committet, lokal in der Entwicklung oder über TinaCloud in der Produktion.
+4. Dein Host baut aus dem neuen Commit neu, und die Änderung geht live.
+
+## Der Tausch, den du eingehst
+
+Ein Git-basiertes Modell ist keine Datenbank, und genau darum geht es. Du bekommst Nachvollziehbarkeit, Reviews und Portabilität statt beliebiger Echtzeitabfragen. Für eine Content-Website, einen Blog, eine Dokumentation oder Marketingseiten ist dieser Tausch fast immer der richtige, und genau darauf ist dieser Starter ausgelegt.
+
+Wenn du diese Inhalte von Hand schreibst, hilft es zu wissen, [wie Markdown und MDX in TinaCMS gerendert werden](/blog/markdown-and-mdx/).

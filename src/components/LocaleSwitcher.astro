@@ -1,0 +1,79 @@
+---
+/**
+ * Locale switcher — the zero-React counterpart of the Next.js site's
+ * Shadcn <Select>. Plain links to the same page in each locale (works
+ * without JS, crawlable), in a native <details> dropdown.
+ *
+ * The visited locale is persisted in a `LOCALE` cookie (like next-intl's
+ * `NEXT_LOCALE`) so `/` sends returning visitors to their language.
+ */
+import { Icon } from 'astro-icon/components';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { cn } from '../lib/cn';
+import { getLocale, getPagePath, locales, useTranslations, type Locale } from '../i18n/utils';
+
+interface Props {
+	class?: string;
+	/** Open the menu upwards (mobile panel sits at the bottom). */
+	up?: boolean;
+}
+
+const { class: className, up = false } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const path = getPagePath(Astro).replace(/^\//, '');
+const label = (l: Locale) => t(`LocaleSwitcher.locale.${l}`);
+---
+<details class={cn('group relative', className)} data-locale-switcher>
+	<summary
+		aria-label={t('LocaleSwitcher.label')}
+		title={t('LocaleSwitcher.label')}
+		class="inline-flex h-9 cursor-pointer list-none items-center gap-1 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-[3px] outline-none [&::-webkit-details-marker]:hidden"
+	>
+		<span>{label(locale)}</span>
+		<Icon name="tabler:chevron-down" class="size-4 transition-transform group-open:rotate-180" />
+	</summary>
+	<ul
+		class={cn(
+			'absolute z-30 min-w-40 list-none rounded-md border bg-background p-1 shadow-md',
+			up ? 'right-0 bottom-full mb-1' : 'left-0 top-full mt-1',
+		)}
+	>
+		{locales.map((l) => (
+			<li>
+				<a
+					href={getRelativeLocaleUrl(l, path)}
+					hreflang={l}
+					lang={l}
+					aria-current={l === locale ? 'true' : undefined}
+					class="block rounded-sm px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=true]:font-medium aria-[current=true]:text-foreground"
+				>
+					{label(l)}
+				</a>
+			</li>
+		))}
+	</ul>
+</details>
+<script is:inline>
+	if (!window.__localeSwitcherBound) {
+		window.__localeSwitcherBound = true;
+		// Remember the locale of every visited page (next-intl does the same
+		// with NEXT_LOCALE); `/` reads it to pick the redirect target.
+		const remember = () => {
+			const lang = document.documentElement.lang;
+			if (lang) document.cookie = `LOCALE=${lang}; path=/; max-age=31536000; SameSite=Lax`;
+		};
+		document.addEventListener('astro:page-load', remember);
+		remember();
+		// Close any open switcher on outside click / Escape.
+		const closeAll = (except) => {
+			document.querySelectorAll('[data-locale-switcher][open]').forEach((el) => {
+				if (el !== except) el.removeAttribute('open');
+			});
+		};
+		document.addEventListener('click', (e) => closeAll(e.target.closest('[data-locale-switcher]')));
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape') closeAll(null);
+		});
+	}
+</script>

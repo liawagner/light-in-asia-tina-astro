@@ -1,0 +1,23 @@
+---
+title: Warum TinaCMS?
+description: Ein quelloffenes, Git-basiertes CMS, mit dem du Inhalte visuell bearbeitest, ohne die Kontrolle über deine Dateien aufzugeben.
+pubDate: 2026-01-14T09:00:00.000Z
+heroImage: /blog-placeholder-3.jpg
+---
+
+Die meisten Content-Management-Systeme verlangen einen Tausch. Entweder bekommst du eine freundliche Bearbeitungsoberfläche und überlässt deine Inhalte einer Datenbank, die dir nicht gehört, oder du behältst deine Inhalte als Markdown im Repo und verzichtest auf die visuelle Bearbeitung, die deine nicht-technischen Teammitglieder brauchen. TinaCMS lehnt diesen Tausch ab.
+
+TinaCMS ist ein Open-Source-CMS, das deine Inhalte als Markdown-, MDX- und JSON-Dateien speichert, die direkt in dein Git-Repository committet werden. Es gibt keine separate Inhaltsdatenbank, die du synchronisieren, sichern oder später migrieren musst. Die Dateien in `src/content` sind die einzige Quelle der Wahrheit, und TinaCMS ist die Bearbeitungsschicht darüber.
+
+## Was du tatsächlich bekommst
+
+- **Visuelle Bearbeitung im Kontext.** Redakteure klicken direkt auf die Texte und Bilder, die sie ändern wollen, auf der echten Seite, und sehen die Änderungen beim Tippen erscheinen.
+- **Ein typisiertes Inhaltsschema.** Du definierst Collections und Felder im Code, und TinaCMS erzeugt passende Bearbeitungsformulare und eine GraphQL-API.
+- **Git als Backend.** Jedes Speichern ist ein Commit, deine Inhalte haben also dieselbe Historie, dieselben Branches und denselben Review-Prozess wie dein Code.
+- **Freie Framework-Wahl.** TinaCMS funktioniert mit Astro, Next.js, Hugo und mehr. Dieser Starter kombiniert es mit Astro für schnelle, inhaltsorientierte Seiten.
+
+## Für wen es gedacht ist
+
+TinaCMS passt zu Teams, in denen Entwickler den Build verantworten und Autoren die Texte. Entwickler bekommen ein Schema, das sie kontrollieren, und Inhalte, die das Repo nie verlassen. Autoren bekommen eine Oberfläche, die sich anfühlt wie das Bearbeiten der Live-Website, nicht wie das Ausfüllen eines Formulars in einem fremden Dashboard.
+
+Der Rest dieses Blogs zeigt die Bausteine, die das möglich machen: [Bearbeiten im Kontext](/blog/visual-editing/), [Inhalte modellieren](/blog/content-modeling/) und [alles in Git behalten](/blog/git-backed-content/).

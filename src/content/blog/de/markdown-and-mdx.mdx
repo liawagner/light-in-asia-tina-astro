@@ -1,0 +1,101 @@
+---
+title: Schreiben mit Markdown und MDX in TinaCMS
+description: Wie der Rich-Text-Editor von TinaCMS auf das gespeicherte Markdown und MDX abgebildet wird, mit einem Rundgang durch die Formatierungen, die du im Beitragstext nutzen kannst.
+pubDate: 2026-05-06T09:00:00.000Z
+heroImage: /blog-placeholder-1.jpg
+---
+
+Wenn du in TinaCMS einen Beitragstext bearbeitest, nutzt du einen Rich-Text-Editor: Überschriften, Listen, Links und Zitate verhalten sich wie in jedem Textprogramm. Im Hintergrund speichert TinaCMS diesen Text als Markdown (oder MDX) in der Datei, sodass alles, was du schreibst, portabel und auch außerhalb des CMS lesbar bleibt. Dieser Beitrag ist zugleich eine Referenz für die unterstützten Formatierungen und eine Demo, wie sie auf dieser Website gerendert werden.
+
+## Überschriften
+
+Der Text unterstützt sechs Überschriftenebenen, von `<h1>` bis `<h6>`. Nutze sie, um langen Beiträgen eine echte Struktur zu geben, der Leser und Suchmaschinen folgen können.
+
+# H1
+
+## H2
+
+### H3
+
+#### H4
+
+##### H5
+
+###### H6
+
+## Fließtext
+
+Fließtext ist der Standard. TinaCMS speichert ihn als einfache Markdown-Absätze, und dieser Starter rendert ihn mit den Typografie-Stilen aus `global.css`, damit er im hellen wie im dunklen Design gut lesbar bleibt. Halte Absätze fokussiert; eine Idee pro Absatz liest sich am Bildschirm viel besser als eine Textwand.
+
+Du kannst Wörter *kursiv*, **fett** oder als `Inline-Code` auszeichnen, ohne den Editor zu verlassen, und TinaCMS schreibt jeweils das passende Markdown.
+
+## Links
+
+Über Links sind die Beiträge dieser Reihe verbunden. Ein Link zur [TinaCMS-Dokumentation](https://tina.io/docs) sieht aus wie jedes andere Wort im Satz, führt den Leser aber an einen nützlichen Ort.
+
+## Zitate
+
+Nutze ein Blockzitat, um ein Zitat oder eine Randbemerkung vom umgebenden Text abzusetzen.
+
+> Der Inhalt ist der Held. Die Oberfläche sollte zurücktreten, damit der Text die Seite trägt.
+> Du kannst auch innerhalb eines Blockzitats *Markdown-Syntax* verwenden.
+
+## Listen
+
+Nummerierte Listen eignen sich für Schritte:
+
+1. Definiere eine Collection im TinaCMS-Schema.
+2. Füge die Felder hinzu, die deine Inhalte brauchen.
+3. Bearbeite die Inhalte in der Seitenleiste und speichere.
+
+Unnummerierte Listen eignen sich für zusammengehörige Punkte:
+
+- Markdown für Portabilität
+- Ein Rich-Text-Editor für Komfort
+- Git für die Historie
+
+Listen lassen sich verschachteln, wenn die Struktur es verlangt:
+
+- Inhaltstypen
+  - Beiträge
+  - Seiten
+- Assets
+  - Bilder
+  - Dokumente
+
+## Codeblöcke
+
+Umzäunte Codeblöcke halten technische Beiträge präzise, und TinaCMS bewahrt die Sprachangabe, damit die Syntaxhervorhebung funktioniert:
+
+```html
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Beispiel für ein HTML5-Dokument</title>
+  </head>
+  <body>
+    <p>Test</p>
+  </body>
+</html>
+```
+
+## Tabellen
+
+Tabellen werden aus Standard-Markdown gerendert, praktisch für kleine Vergleiche:
+
+| Gespeichert als | Bearbeitet als           | Liegt in |
+| --------------- | ------------------------ | -------- |
+| Markdown        | Rich-Text                | Git      |
+| MDX             | Rich-Text                | Git      |
+| JSON            | Strukturiertes Formular  | Git      |
+
+## Eingebettete Komponenten
+
+Mit MDX kann ein Beitragstext echte Komponenten aufrufen. Dieser Starter liefert eine als Demo mit — ein YouTube-Embed, definiert in `src/components/mdx/YouTubeEmbed.astro` und als Template im Body-Feld des Blogs registriert. Redakteure fügen es über die Rich-Text-Werkzeugleiste ein; der Renderer bindet die echte Astro-Komponente ein:
+
+<YouTubeEmbed videoId="j8egYW7Jpgk" />
+
+Eigene Komponenten fügst du nach demselben Drei-Schritte-Muster hinzu (`.astro`-Datei, `.template.ts`-Template, dann Registrierung sowohl im `templates`-Array des Schemas als auch in der `components`-Map des Renderers). Alles, was Astro rendern kann, ist erlaubt.
+
+Das ist die gesamte Bandbreite an Formatierungen, die ein Beitragstext nutzen kann. Schreib so, wie es sich im Editor natürlich anfühlt; TinaCMS kümmert sich darum, daraus auf dem Weg in dein Repo sauberes Markdown zu machen.
