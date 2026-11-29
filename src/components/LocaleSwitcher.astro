@@ -1,79 +1,73 @@
 ---
 /**
- * Locale switcher — the zero-React counterpart of the Next.js site's
- * Shadcn <Select>. Plain links to the same page in each locale (works
- * without JS, crawlable), in a native <details> dropdown.
+ * Locale switcher — the bejamas/ui counterpart of the Next.js site's
+ * shadcn <Select> (components/layout/nav/locale-switcher-select.tsx).
+ * Picking a locale navigates to the same page in that locale, replacing
+ * the history entry like next-intl's `router.replace`.
  *
  * The visited locale is persisted in a `LOCALE` cookie (like next-intl's
  * `NEXT_LOCALE`) so `/` sends returning visitors to their language.
  */
-import { Icon } from 'astro-icon/components';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { cn } from '../lib/cn';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { cn } from '@/lib/utils';
+import { shadcnSelect } from '@/lib/shadcn';
 import { getLocale, getPagePath, locales, useTranslations, type Locale } from '../i18n/utils';
 
 interface Props {
 	class?: string;
-	/** Open the menu upwards (mobile panel sits at the bottom). */
-	up?: boolean;
 }
 
-const { class: className, up = false } = Astro.props;
+const { class: className } = Astro.props;
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
 const path = getPagePath(Astro).replace(/^\//, '');
 const label = (l: Locale) => t(`LocaleSwitcher.locale.${l}`);
 ---
-<details class={cn('group relative', className)} data-locale-switcher>
-	<summary
-		aria-label={t('LocaleSwitcher.label')}
-		title={t('LocaleSwitcher.label')}
-		class="inline-flex h-9 cursor-pointer list-none items-center gap-1 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-[3px] outline-none [&::-webkit-details-marker]:hidden"
-	>
-		<span>{label(locale)}</span>
-		<Icon name="tabler:chevron-down" class="size-4 transition-transform group-open:rotate-180" />
-	</summary>
-	<ul
-		class={cn(
-			'absolute z-30 min-w-40 list-none rounded-md border bg-background p-1 shadow-md',
-			up ? 'right-0 bottom-full mb-1' : 'left-0 top-full mt-1',
-		)}
-	>
-		{locales.map((l) => (
-			<li>
-				<a
-					href={getRelativeLocaleUrl(l, path)}
-					hreflang={l}
+<div class={cn('relative', className)}>
+	<span class="sr-only">{t('LocaleSwitcher.label')}</span>
+	<Select defaultValue={locale} data-locale-switcher>
+		<SelectTrigger
+			aria-label={t('LocaleSwitcher.label')}
+			class={cn(shadcnSelect.trigger, 'w-fit text-sm text-muted-foreground border-none shadow-none bg-transparent')}
+		>
+			<!-- SSR the current label so there's no flash before the script binds. -->
+			<SelectValue placeholder={label(locale)} />
+		</SelectTrigger>
+		<SelectContent position="popper" align="start" sideOffset={5} class={shadcnSelect.content}>
+			{locales.map((l) => (
+				<SelectItem
+					value={l}
 					lang={l}
-					aria-current={l === locale ? 'true' : undefined}
-					class="block rounded-sm px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=true]:font-medium aria-[current=true]:text-foreground"
+					data-href={getRelativeLocaleUrl(l, path)}
+					class={shadcnSelect.item}
 				>
 					{label(l)}
-				</a>
-			</li>
-		))}
-	</ul>
-</details>
-<script is:inline>
-	if (!window.__localeSwitcherBound) {
-		window.__localeSwitcherBound = true;
-		// Remember the locale of every visited page (next-intl does the same
-		// with NEXT_LOCALE); `/` reads it to pick the redirect target.
-		const remember = () => {
-			const lang = document.documentElement.lang;
-			if (lang) document.cookie = `LOCALE=${lang}; path=/; max-age=31536000; SameSite=Lax`;
-		};
-		document.addEventListener('astro:page-load', remember);
-		remember();
-		// Close any open switcher on outside click / Escape.
-		const closeAll = (except) => {
-			document.querySelectorAll('[data-locale-switcher][open]').forEach((el) => {
-				if (el !== except) el.removeAttribute('open');
-			});
-		};
-		document.addEventListener('click', (e) => closeAll(e.target.closest('[data-locale-switcher]')));
-		document.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape') closeAll(null);
-		});
-	}
+				</SelectItem>
+			))}
+		</SelectContent>
+	</Select>
+</div>
+<script>
+	import { navigate } from 'astro:transitions/client';
+
+	// Navigate on pick. Delegated, so it survives ClientRouter swaps.
+	document.addEventListener('select:change', (e) => {
+		const root = e.target as HTMLElement;
+		if (!root.matches?.('[data-locale-switcher]')) return;
+		const { value } = (e as CustomEvent<{ value: string }>).detail;
+		// The content may be portalled out of the root, so look it up by value.
+		const href = document.querySelector<HTMLElement>(
+			`[data-slot="select-item"][data-href][data-value="${CSS.escape(value)}"]`,
+		)?.dataset.href;
+		if (href) navigate(href, { history: 'replace' });
+	});
+
+	// Remember the locale of every visited page (next-intl does the same
+	// with NEXT_LOCALE); `/` reads it to pick the redirect target.
+	const remember = () => {
+		const lang = document.documentElement.lang;
+		if (lang) document.cookie = `LOCALE=${lang}; path=/; max-age=31536000; SameSite=Lax`;
+	};
+	document.addEventListener('astro:page-load', remember);
 </script>
