@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "packageManager": "pnpm@10.34.9",
   "engines": {
-    "node": ">=22.22.0"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "tinacms dev -c \"astro dev\"",

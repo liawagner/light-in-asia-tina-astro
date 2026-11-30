@@ -33,7 +33,7 @@ Whether you're starting fresh or adapting an existing TinaCMS Astro site, the [d
 
 ## Development setup
 
-The toolchain (Node 22.22 and pnpm 10.34) is pinned in [mise.toml](mise.toml), so every developer, and CI, runs the same versions. [mise](https://mise.jdx.dev) installs and switches them automatically per project.
+The toolchain (Node 24 LTS and pnpm 10.34) is pinned in [mise.toml](mise.toml), so every developer, and CI, runs the same versions. [mise](https://mise.jdx.dev) installs and switches them automatically per project.
 
 ### 1. Clone the repository
 
@@ -70,7 +70,7 @@ pnpm install     # installs the project's dependencies
 Check that it worked:
 
 ```sh
-node -v    # v22.22.x
+node -v    # v24.x
 pnpm -v    # 10.34.9
 ```
 
@@ -84,7 +84,7 @@ The site runs at http://localhost:4321 (it redirects to `/en/` or `/de/`), and t
 
 To change a pinned version, edit `mise.toml`. For Node, also update `.nvmrc` and `engines` in `package.json`. For pnpm, also update `packageManager` in `package.json`.
 
-Also check the Node version in Vercel Project Settings > Build and Deployment.
+Also set the Node.js version in Vercel Project Settings > Build and Deployment to 24.x (Vercel also reads `engines` from `package.json`).
 
 ---
 
