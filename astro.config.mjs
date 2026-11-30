@@ -7,46 +7,36 @@ import tina from '@tinacms/astro/integration';
 import { tinaAdminDevRedirect } from '@tinacms/astro/vite';
 import tailwindcss from '@tailwindcss/vite';
 
-// Host-neutral: every content page prerenders to static HTML, and the one
-// on-demand route (/tina-island, the visual-editing endpoint) is served by
-// whichever host built the site. Each platform sets its own build env var
-// automatically — nothing to configure — and any other host (including a
-// local `wrangler deploy`) falls back to a portable Node server. Set
-// DEPLOY_ADAPTER to force a specific adapter when no env var applies.
+// Deployed on Vercel: every content page prerenders to static HTML, and the
+// one on-demand route (/tina-island, the visual-editing endpoint) runs as a
+// Vercel function. Vercel sets VERCEL=1 during its builds; local builds and
+// `pnpm preview` use a portable Node server instead. Set DEPLOY_ADAPTER to
+// force one of them (e.g. `DEPLOY_ADAPTER=vercel pnpm build` to test the
+// Vercel output locally).
 async function getAdapter() {
 	const vercel = async () => (await import('@astrojs/vercel')).default();
-	const cloudflare = async () => (await import('@astrojs/cloudflare')).default();
-	const netlify = async () => (await import('@astrojs/netlify')).default();
 	const nodeStandalone = async () =>
 		(await import('@astrojs/node')).default({ mode: 'standalone' });
 
 	switch (process.env.DEPLOY_ADAPTER) {
 		case 'vercel': return vercel();
-		case 'cloudflare': return cloudflare();
-		case 'netlify': return netlify();
 		case 'node': return nodeStandalone();
 		case undefined: break; // no override -> auto-detect below
 		default:
 			console.warn(`[astro.config] Unknown DEPLOY_ADAPTER "${process.env.DEPLOY_ADAPTER}" - ignoring and auto-detecting.`);
 	}
 	if (process.env.VERCEL) return vercel();
-	// CF_PAGES = Cloudflare Pages CI; WORKERS_CI = Cloudflare Workers Builds CI.
-	if (process.env.WORKERS_CI || process.env.CF_PAGES) return cloudflare();
-	if (process.env.NETLIFY) return netlify();
 
 	return nodeStandalone();
 }
 
 // Prefer an explicit SITE_URL; otherwise use the URL the platform injects so
-// zero-config deploys still emit absolute URLs (sitemap, RSS, OpenGraph).
-// Cloudflare Workers exposes no such var — set SITE_URL there for correct
-// canonicals. Local builds fall back to localhost.
+// Vercel deploys still emit absolute URLs (sitemap, RSS, OpenGraph).
+// Local builds fall back to localhost.
 function getSiteUrl() {
 	if (process.env.SITE_URL) return process.env.SITE_URL;
 	if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
 	if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
-	if (process.env.CF_PAGES_URL) return process.env.CF_PAGES_URL;
-	if (process.env.NETLIFY && process.env.URL) return process.env.URL;
 
 	return 'http://localhost:4321';
 }

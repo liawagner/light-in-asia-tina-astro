@@ -134,11 +134,11 @@ pnpm dev
 
 ## Deploying
 
-The starter is host-neutral — it isn't tied to any one platform. Every content page is prerendered to static HTML; the only on-demand route is the `/tina-island` endpoint that powers live visual editing.
+This site deploys to [Vercel](https://vercel.com). Every content page is prerendered to static HTML; the only on-demand route is the `/tina-island` endpoint that powers live visual editing, which runs as a Vercel function.
 
-`astro.config.mjs` picks the right adapter automatically from the platform's build environment — [Vercel](https://docs.astro.build/en/guides/integrations-guide/vercel/), [Cloudflare](https://docs.astro.build/en/guides/integrations-guide/cloudflare/) (Pages or Workers) and [Netlify](https://docs.astro.build/en/guides/integrations-guide/netlify/) are detected and configured with no changes, and anywhere else falls back to a portable [Node](https://docs.astro.build/en/guides/integrations-guide/node/) server you can run with `node ./dist/server/entry.mjs`. The bundled `wrangler.jsonc` targets Cloudflare Workers and enables `nodejs_compat`, which the editing route's `node:async_hooks` needs.
+`astro.config.mjs` uses the [Vercel adapter](https://docs.astro.build/en/guides/integrations-guide/vercel/) when Vercel builds the site (`VERCEL=1`). Local builds fall back to a portable [Node](https://docs.astro.build/en/guides/integrations-guide/node/) server you can run with `node ./dist/server/entry.mjs` (or `pnpm preview`). The starter's Cloudflare and Netlify adapters were removed to keep installs small; see the [tina-astro-starter](https://github.com/tinacms/tina-astro-starter) to add one back.
 
-Set `SITE_URL` to your production URL — it feeds the sitemap, RSS, and OpenGraph tags; see `.env.example`. Most platforms inject their own deploy URL as a fallback, but Cloudflare Workers exposes none, so set `SITE_URL` there to avoid `localhost` canonicals.
+Set `SITE_URL` to your production URL — it feeds the sitemap, RSS, and OpenGraph tags; see `.env.example`. If it is not set, Vercel's production URL is used.
 
 ### Before your first deploy: TinaCloud credentials
 
