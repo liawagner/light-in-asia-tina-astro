@@ -104,6 +104,10 @@ How it works, for developers:
 - Anything that can't be resolved (remote URLs, SVGs, an image uploaded after the last build while visual editing) falls back to a plain `<img>`, so nothing breaks. It is optimized on the next build.
 - Prerendered pages get their image variants at build time (in `dist/client/_astro/`). On-demand routes (the 404 page and the visual-editing island) use Astro's `/_image` endpoint at request time.
 
+**Test performance with**
+- https://gtmetrix.com/
+- https://pagespeed.web.dev/
+
 ---
 
 ## Original Tina Astro Starter README
