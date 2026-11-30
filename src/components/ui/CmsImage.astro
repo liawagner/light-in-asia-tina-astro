@@ -1,0 +1,43 @@
+---
+/**
+ * Renders an image whose `src` is a path string from the CMS.
+ *
+ * Local images in `public/` (everything Tina's media manager offers) go through
+ * Astro's `<Image>`: resized to `widths`, transcoded to WebP, and given a
+ * `srcset`/`sizes` so the browser downloads only what the layout needs.
+ * Anything else (a remote URL, an SVG, an upload newer than the build) falls
+ * back to a plain `<img>`, using `width`/`height` to reserve layout space.
+ *
+ * `widths` are clamped to the source image: nothing is ever upscaled. A source
+ * smaller than every requested width (e.g. a 70px logo inside rich text) is
+ * left to Astro's constrained layout, which derives srcset/sizes from it.
+ */
+import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import { resolvePublicImage } from '../../lib/images';
+
+type Props = Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height' | 'sizes'> & {
+	src: string | null | undefined;
+	alt?: string | null;
+	/** Candidate widths in px for the srcset. */
+	widths: number[];
+	/** The `sizes` attribute: how wide the image renders at each breakpoint. */
+	sizes: string;
+	/** Intrinsic size hint for the plain `<img>` fallback. */
+	width?: number;
+	height?: number;
+};
+
+const { src, alt, widths, sizes, width, height, loading = 'lazy', decoding = 'async', ...attrs } = Astro.props;
+const image = resolvePublicImage(src);
+const smaller = image ? widths.filter((w) => w < image.width) : [];
+const srcWidths = image && smaller.length < widths.length ? [...smaller, image.width] : smaller;
+const tiny = image !== undefined && smaller.length === 0;
+---
+{image ? (
+	tiny
+		? <Image src={image} alt={alt ?? ''} loading={loading} decoding={decoding} {...attrs} />
+		: <Image src={image} alt={alt ?? ''} widths={srcWidths} sizes={sizes} loading={loading} decoding={decoding} {...attrs} />
+) : src ? (
+	<img src={src} alt={alt ?? ''} width={width} height={height} loading={loading} decoding={decoding} {...attrs} />
+) : null}

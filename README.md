@@ -23,6 +23,7 @@ Key Features:
 - Localized pages, blog posts, global config and UI strings
 - Light in Asia page blocks: Hero 2 (banner), Content 2 (two columns) and Image + Content
 - SEO-optimized with `hreflang` alternates, a localized sitemap and one RSS feed per locale
+- Automatic image optimization: images picked in the CMS are resized and served as WebP ([details](#image-optimization))
 - Prerendered static pages, deployable to Vercel (adapter auto-detected)
 
 Whether you're starting fresh or adapting an existing TinaCMS Astro site, the [documentation](INTERNATIONALIZATION.md) gives both implementation guidance and architectural insights for building multilingual content experiences.
@@ -85,6 +86,23 @@ The site runs at http://localhost:4321 (it redirects to `/en/` or `/de/`), and t
 To change a pinned version, edit `mise.toml`. For Node, also update `.nvmrc` and `engines` in `package.json`. For pnpm, also update `packageManager` in `package.json`.
 
 Also set the Node.js version in Vercel Project Settings > Build and Deployment to 24.x (Vercel also reads `engines` from `package.json`).
+
+---
+
+## Image optimization
+
+Editors don't need to resize or convert images. Upload the original in TinaCMS (it is stored in `public/uploads/`), and the build does the rest:
+
+- Every image is converted to WebP and generated in several widths, with `srcset`/`sizes`, so each device downloads only the size it displays. For example, a 280 kB photo becomes 20–80 kB.
+- Images are never upscaled, and the original file stays available at its `/uploads/...` URL.
+- This covers every place an image can appear: all page blocks (Hero, Hero 2, Image + Content, Split, Testimonial avatars), images inside rich text (Content, Content 2, Features, blog posts), the header logo, blog hero images and the 404 page.
+
+How it works, for developers:
+
+- Astro only optimizes images it can `import`, never plain `/public` URL strings. [src/lib/images.ts](src/lib/images.ts) globs `public/` so `resolvePublicImage('/uploads/…')` returns an importable image (raw spaces and `%20` both work).
+- [src/components/ui/CmsImage.astro](src/components/ui/CmsImage.astro) wraps Astro's `<Image>`. Pass the CMS path plus `widths` and `sizes`. Use it for any new image field instead of `<img>`. Images inside rich text get it automatically through the `img` override in [src/components/mdx/components.ts](src/components/mdx/components.ts).
+- Anything that can't be resolved (remote URLs, SVGs, an image uploaded after the last build while visual editing) falls back to a plain `<img>`, so nothing breaks. It is optimized on the next build.
+- Prerendered pages get their image variants at build time (in `dist/client/_astro/`). On-demand routes (the 404 page and the visual-editing island) use Astro's `/_image` endpoint at request time.
 
 ---
 

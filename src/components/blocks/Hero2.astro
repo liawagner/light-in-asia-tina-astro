@@ -1,5 +1,6 @@
 ---
 import { tinaField } from '@tinacms/astro/tina-field';
+import CmsImage from '../ui/CmsImage.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import YouTubeFacade from '../ui/YouTubeFacade.astro';
@@ -47,7 +48,7 @@ const videoId = data.image?.videoUrl?.match(/(?:youtube(?:-nocookie)?\.com\/(?:w
 						{gradientStyle && (
 							<div aria-hidden="true" class="pointer-events-none absolute inset-0 z-10 bg-linear-to-b from-transparent from-35%" style={gradientStyle} />
 						)}
-						<img src={data.image!.src!} alt={data.image!.alt ?? ''} width="3000" height="1600" fetchpriority="high" loading="eager" decoding="async" class="relative h-auto w-full" />
+						<CmsImage src={data.image!.src} alt={data.image!.alt} widths={[640, 960, 1280, 1920, 2560]} sizes="100vw" width={3000} height={1600} fetchpriority="high" loading="eager" class="relative h-auto w-full" />
 					</>
 				)}
 			</div>

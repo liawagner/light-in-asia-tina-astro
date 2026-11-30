@@ -3,6 +3,7 @@ import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
 import { tinaField } from '@tinacms/astro/tina-field';
 import type { CmsBlog } from '../../lib/data';
 import FormattedDate from '../FormattedDate.astro';
+import CmsImage from '../ui/CmsImage.astro';
 import { mdxComponents } from '../mdx/components';
 import { getLocale, useTranslations } from '../../i18n/utils';
 
@@ -15,7 +16,7 @@ const t = useTranslations(getLocale(Astro));
 ---
 {data?.heroImage && (
 	<div data-tina-field={tinaField(data, 'heroImage')} class="mx-auto max-w-4xl px-6">
-		<img width={1020} height={510} src={data.heroImage} alt="" class="w-full rounded-2xl border shadow-lg" />
+		<CmsImage src={data.heroImage} alt="" widths={[480, 800, 1020, 1600, 2040]} sizes="(min-width: 944px) 848px, calc(100vw - 3rem)" width={1020} height={510} loading="eager" class="w-full rounded-2xl border shadow-lg" />
 	</div>
 )}
 {data && (

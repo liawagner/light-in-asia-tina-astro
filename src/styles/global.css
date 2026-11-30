@@ -115,7 +115,9 @@
    keeps the indigo tint, rather than the plugin's default zero-chroma grays.
    Unlayered so it overrides the typography plugin's layered variables. */
 .prose {
-	--tw-prose-body: var(--foreground);
+	/* Body copy in the original site's softer grey (Tailwind gray-700; gray-300
+	   in dark mode below); headings and bold keep full foreground contrast. */
+	--tw-prose-body: oklch(0.373 0.034 259.733);
 	--tw-prose-headings: var(--foreground);
 	--tw-prose-lead: var(--muted-foreground);
 	--tw-prose-links: var(--primary);
@@ -132,6 +134,10 @@
 	--tw-prose-pre-bg: var(--muted);
 	--tw-prose-th-borders: var(--border);
 	--tw-prose-td-borders: var(--border);
+}
+
+.dark .prose {
+	--tw-prose-body: oklch(0.872 0.01 258.338);
 }
 
 @keyframes twinkle {

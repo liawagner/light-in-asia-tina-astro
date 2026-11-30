@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import Base from '../../../layouts/Base.astro';
 import FormattedDate from '../../../components/FormattedDate.astro';
+import CmsImage from '../../../components/ui/CmsImage.astro';
 import { getConfig, listBlogs } from '../../../lib/data';
 import { getLocale, locales, useTranslations } from '../../../i18n/utils';
 
@@ -27,7 +28,7 @@ const config = (await getConfig(locale)).data?.config ?? null;
 				<li>
 					<a href={getRelativeLocaleUrl(locale, `blog/${post.slug}/`)} class="group block overflow-hidden rounded-xl border bg-card shadow-sm transition-shadow hover:shadow-md">
 						{post.heroImage && (
-							<img width={720} height={360} src={post.heroImage} alt={post.title ?? ''} class="aspect-video w-full object-cover" />
+							<CmsImage src={post.heroImage} alt={post.title} widths={[400, 600, 900]} sizes="(min-width: 1024px) 464px, (min-width: 640px) 45vw, calc(100vw - 3rem)" width={720} height={360} class="aspect-video w-full object-cover" />
 						)}
 						<div class="p-6">
 							<h2 class="font-semibold group-hover:underline">{post.title}</h2>

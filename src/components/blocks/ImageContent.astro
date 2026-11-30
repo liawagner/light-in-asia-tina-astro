@@ -4,19 +4,22 @@ import Section from '../ui/Section.astro';
 import { tinaField } from '@tinacms/astro/tina-field';
 import { mdxComponents } from '../mdx/components';
 import { cn } from '../../lib/cn';
+import CmsImage from '../ui/CmsImage.astro';
 import type { ImageContentBlock } from '../../lib/data';
 
 interface Props { data: ImageContentBlock }
 
 const { data } = Astro.props;
 const isImageRight = data.imagePosition === 'Right';
+// Half of the max-w-6xl grid on desktop, full column width below lg.
+const sizes = '(min-width: 1200px) 544px, (min-width: 1024px) 45vw, calc(100vw - 3rem)';
 ---
 <Section background={data.background || 'bg-default'} class="py-16">
 	<div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
 		<div class={cn('order-2', isImageRight ? 'lg:order-2' : 'lg:order-1')} data-tina-field={tinaField(data, 'image')}>
 			{data.image?.src && (
 				<div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg shadow-lg">
-					<img src={data.image.src} alt={data.image.alt ?? ''} width="1200" height="900" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />
+					<CmsImage src={data.image.src} alt={data.image.alt} widths={[400, 600, 800, 1100]} sizes={sizes} width={1200} height={900} class="absolute inset-0 size-full object-cover" />
 				</div>
 			)}
 		</div>

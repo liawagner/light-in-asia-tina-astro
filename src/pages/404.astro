@@ -8,6 +8,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import Base from '../layouts/Base.astro';
 import Starfield from '../components/space/Starfield.astro';
 import Button from '../components/ui/Button.astro';
+import CmsImage from '../components/ui/CmsImage.astro';
 import { defaultLocale, localeFromPath, useTranslations } from '../i18n/utils';
 
 export const prerender = false;
@@ -19,7 +20,7 @@ const t = useTranslations(locale);
 	<section class="relative flex min-h-[70vh] items-center justify-center overflow-hidden px-6 text-center">
 		<Starfield count={90} class="text-foreground/20" />
 		<div class="relative flex flex-col items-center">
-			<img src="/llamanaut.png" alt="" aria-hidden="true" width="160" height="160" class="mb-6 size-40 object-contain" />
+			<CmsImage src="/llamanaut.png" alt="" aria-hidden="true" widths={[160, 320, 480]} sizes="160px" width={160} height={160} loading="eager" class="mb-6 size-40 object-contain" />
 			<p class="text-sm font-medium tracking-widest text-primary uppercase">{t('NotFound.eyebrow')}</p>
 			<h1 class="mt-2 text-4xl font-semibold tracking-tight lg:text-5xl">{t('NotFound.title')}</h1>
 			<p class="mx-auto mt-4 max-w-md text-muted-foreground">{t('NotFound.description')}</p>

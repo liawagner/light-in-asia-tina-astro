@@ -1,0 +1,23 @@
+---
+/**
+ * `img` override for <TinaMarkdown>: images written in rich text
+ * (`![](/uploads/photos/Family1440.jpg)`) are resized and transcoded by
+ * Astro when they're local files; anything else renders as a plain <img>.
+ */
+import { sanitizeImageSrc } from '@tinacms/astro/sanitize';
+import CmsImage from '../ui/CmsImage.astro';
+
+interface Props {
+	url?: string | null;
+	alt?: string | null;
+	caption?: string | null;
+}
+
+const { url, alt } = Astro.props;
+---
+<CmsImage
+	src={sanitizeImageSrc(url)}
+	alt={alt}
+	widths={[400, 800, 1152, 1600, 2304]}
+	sizes="(min-width: 1200px) 1152px, calc(100vw - 3rem)"
+/>

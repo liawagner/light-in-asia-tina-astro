@@ -111,6 +111,12 @@ export const GlobalConfigCollection: Collection = {
           label: "Icon",
           description: "Any Tabler icon name, e.g. tabler:brand-x, tabler:book-2, tabler:brand-github. Browse at https://icones.js.org/collection/tabler",
           type: "string"
+        },
+        {
+          name: "footerOnly",
+          label: "Footer only",
+          description: "Show this link in the footer but not in the header.",
+          type: "boolean"
         }
       ],
     },

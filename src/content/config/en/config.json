@@ -2,7 +2,7 @@
   "seo": {
     "title": "Light in Asia Philippines",
     "description": "Christian & Adela Wagner – missionaries sharing the Gospel and planting churches on Mindanao, Philippines.",
-    "siteOwner": "Light in Asia",
+    "siteOwner": "Light in Asia Philippines",
     "logo": "/images/lia-logo.png"
   },
   "nav": [
@@ -21,6 +21,12 @@
       "title": "Facebook",
       "link": "https://www.facebook.com/lightinasia",
       "icon": "tabler:brand-facebook"
+    },
+    {
+      "title": "LinkedIn",
+      "link": "https://www.linkedin.com/in/christianwagner888/",
+      "icon": "tabler:brand-linkedin",
+      "footerOnly": true
     }
   ]
 }
