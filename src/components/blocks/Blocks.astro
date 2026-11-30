@@ -2,9 +2,12 @@
 import { tinaField } from '@tinacms/astro/tina-field';
 import Callout from './Callout.astro';
 import Content from './Content.astro';
+import Content2 from './Content2.astro';
 import Cta from './Cta.astro';
 import Features from './Features.astro';
 import Hero from './Hero.astro';
+import Hero2 from './Hero2.astro';
+import ImageContent from './ImageContent.astro';
 import Split from './Split.astro';
 import Stats from './Stats.astro';
 import Testimonial from './Testimonial.astro';
@@ -24,9 +27,12 @@ const blocks = (data?.blocks ?? []).filter(b => b !== null);
 		switch (block.__typename) {
 			case 'PageBlocksCallout': return <Callout data={block} />;
 			case 'PageBlocksContent': return <Content data={block} />;
+			case 'PageBlocksContent2': return <Content2 data={block} />;
 			case 'PageBlocksCta': return <Cta data={block} />;
 			case 'PageBlocksFeatures': return <Features data={block} />;
 			case 'PageBlocksHero': return <Hero data={block} />;
+			case 'PageBlocksHero2': return <Hero2 data={block} />;
+			case 'PageBlocksImageContent': return <ImageContent data={block} />;
 			case 'PageBlocksSplit': return <Split data={block} />;
 			case 'PageBlocksStats': return <Stats data={block} />;
 			case 'PageBlocksTestimonial': return <Testimonial data={block} />;

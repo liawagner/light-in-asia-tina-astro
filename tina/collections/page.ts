@@ -8,6 +8,9 @@ import { calloutBlockSchema } from '../../src/components/blocks/callout.template
 import { contentBlockSchema } from '../../src/components/blocks/content.template';
 import { videoBlockSchema } from '../../src/components/blocks/video.template';
 import { splitBlockSchema } from '../../src/components/blocks/split.template';
+import { hero2BlockSchema } from '../../src/components/blocks/hero2.template';
+import { content2BlockSchema } from '../../src/components/blocks/content2.template';
+import { imageContentBlockSchema } from '../../src/components/blocks/image-content.template';
 
 export const PageCollection: Collection = {
 	name: 'page',
@@ -42,11 +45,14 @@ export const PageCollection: Collection = {
 			ui: { visualSelector: true },
 			templates: [
 				heroBlockSchema,
+				hero2BlockSchema,
 				calloutBlockSchema,
 				featuresBlockSchema,
 				statsBlockSchema,
 				ctaBlockSchema,
 				contentBlockSchema,
+				content2BlockSchema,
+				imageContentBlockSchema,
 				testimonialBlockSchema,
 				videoBlockSchema,
 				splitBlockSchema,

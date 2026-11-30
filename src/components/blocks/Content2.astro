@@ -1,0 +1,21 @@
+---
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import Section from '../ui/Section.astro';
+import { tinaField } from '@tinacms/astro/tina-field';
+import { mdxComponents } from '../mdx/components';
+import type { Content2Block } from '../../lib/data';
+
+interface Props { data: Content2Block }
+
+const { data } = Astro.props;
+---
+<Section background={data.background || 'bg-default'} class="prose prose-lg max-w-none">
+	<div class="mx-auto flex max-w-6xl flex-col md:flex-row md:gap-8">
+		<div class="flex-1" data-tina-field={tinaField(data, 'body')}>
+			<TinaMarkdown content={data.body} components={mdxComponents} />
+		</div>
+		<div class="mt-8 flex-1 md:mt-0" data-tina-field={tinaField(data, 'secondaryBody')}>
+			<TinaMarkdown content={data.secondaryBody} components={mdxComponents} />
+		</div>
+	</div>
+</Section>

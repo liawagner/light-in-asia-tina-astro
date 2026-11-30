@@ -106,6 +106,9 @@ export type ContentBlock = Extract<PageBlock, { __typename: 'PageBlocksContent' 
 export type TestimonialBlock = Extract<PageBlock, { __typename: 'PageBlocksTestimonial' }>;
 export type VideoBlock = Extract<PageBlock, { __typename: 'PageBlocksVideo' }>;
 export type SplitBlock = Extract<PageBlock, { __typename: 'PageBlocksSplit' }>;
+export type Hero2Block = Extract<PageBlock, { __typename: 'PageBlocksHero2' }>;
+export type Content2Block = Extract<PageBlock, { __typename: 'PageBlocksContent2' }>;
+export type ImageContentBlock = Extract<PageBlock, { __typename: 'PageBlocksImageContent' }>;
 
 export type CmsConfigNav = NonNullable<NonNullable<CmsConfig['nav']>[number]>;
 export type CmsConfigContactLink = NonNullable<NonNullable<CmsConfig['contactLinks']>[number]>;
