@@ -1,4 +1,4 @@
-![Vercel Deploy](https://deploy-badge.vercel.app/vercel/light-in-asia-tina-astra?name=Vercel)
+![Vercel Deploy](https://deploy-badge.vercel.app/vercel/light-in-asia-tina-astro?name=Vercel)
 
 # Light in Asia - a TinaCMS Astro Site with Internationalization
 
@@ -39,8 +39,8 @@ The toolchain (Node 24 LTS and pnpm 10.34) is pinned in [mise.toml](mise.toml), 
 ### 1. Clone the repository
 
 ```sh
-git clone git@github.com:liawagner/light-in-asia-tina-astra.git
-cd light-in-asia-tina-astra
+git clone git@github.com:liawagner/light-in-asia-tina-astro.git
+cd light-in-asia-tina-astro
 ```
 
 ### 2. Install mise
