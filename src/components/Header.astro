@@ -22,24 +22,25 @@ const contactLinks = (config?.contactLinks ?? []).filter(item => item !== null);
 ---
 
 <header class="fixed top-0 z-20 w-full border-b bg-background/50 backdrop-blur-xl">
-	<nav class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
-		<div class="flex items-center gap-2">
-			<LocaleSwitcher class="hidden lg:block" />
-			<a href={getRelativeLocaleUrl(locale)} class="flex items-center gap-2 font-semibold">
-				{seo?.logo && <img src={seo.logo} alt="Logo" width="32" height="32" data-tina-field={tinaField(seo, "logo")} />}
-				<span data-tina-field={seo ? tinaField(seo, "title") : undefined}>{seo?.title}</span>
+	<!-- Fixed 68px height (same as before); the logo fills it, every item is vertically centred. -->
+	<nav class="flex h-17 w-full items-center justify-between gap-6 px-4 lg:px-6">
+		<div class="flex min-w-0 items-center gap-6">
+			<a href={getRelativeLocaleUrl(locale)} class="flex min-w-0 items-center gap-3 font-semibold">
+				{seo?.logo && <img src={seo.logo} alt="" width="81" height="56" class="h-14 w-auto shrink-0 rounded-md" data-tina-field={tinaField(seo, "logo")} />}
+				<span class="truncate" data-tina-field={seo ? tinaField(seo, "title") : undefined}>{seo?.title}</span>
 			</a>
-		</div>
-		<div class="hidden items-center gap-8 text-sm lg:flex">
-			{nav.map((item) => (
-				<a href={localizeHref(item.link, locale)} class="text-muted-foreground transition-colors hover:text-foreground" data-tina-field={tinaField(item, "title")}>{item.title}</a>
-			))}
-		</div>
-		<div class="flex items-center gap-3">
-			<div class="hidden items-center gap-3 lg:flex">
-				{contactLinks.map((link) => (
-					<IconLink title={link.title} link={link.link} icon={link.icon} data-tina-field={tinaField(link, "title")} />
+			<div class="hidden items-center gap-8 text-sm lg:flex">
+				{nav.map((item) => (
+					<a href={localizeHref(item.link, locale)} class="text-muted-foreground transition-colors hover:text-foreground" data-tina-field={tinaField(item, "title")}>{item.title}</a>
 				))}
+			</div>
+		</div>
+		<div class="flex shrink-0 items-center gap-3">
+			<div class="hidden items-center gap-4 lg:flex">
+				{contactLinks.map((link) => (
+					<IconLink title={link.title} link={link.link} icon={link.icon} class="flex items-center" data-tina-field={tinaField(link, "title")} />
+				))}
+				<LocaleSwitcher end />
 				<ThemeToggle />
 			</div>
 			<button

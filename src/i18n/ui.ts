@@ -29,7 +29,6 @@ export const ui = {
 		'PostsList.back': 'Back to blog',
 		'PostsList.updated': 'Last updated',
 		'Footer.rights': 'All rights reserved.',
-		'Footer.poweredBy': 'Powered by',
 		'Header.toggleMenu': 'Toggle navigation menu',
 	},
 	de: {
@@ -44,7 +43,6 @@ export const ui = {
 		'PostsList.back': 'Zurück zum Blog',
 		'PostsList.updated': 'Zuletzt aktualisiert',
 		'Footer.rights': 'Alle Rechte vorbehalten.',
-		'Footer.poweredBy': 'Betrieben mit',
 		'Header.toggleMenu': 'Navigationsmenü umschalten',
 	},
 } as const satisfies Record<Locale, Record<string, string>>;

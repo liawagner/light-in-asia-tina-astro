@@ -16,9 +16,11 @@ interface Props {
 	class?: string;
 	/** Open the menu upwards (mobile panel sits at the bottom). */
 	up?: boolean;
+	/** Align the menu to the switcher's right edge (switcher sits at the right of the header). */
+	end?: boolean;
 }
 
-const { class: className, up = false } = Astro.props;
+const { class: className, up = false, end = false } = Astro.props;
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
 const path = getPagePath(Astro).replace(/^\//, '');
@@ -36,7 +38,7 @@ const label = (l: Locale) => t(`LocaleSwitcher.locale.${l}`);
 	<ul
 		class={cn(
 			'absolute z-30 min-w-40 list-none rounded-md border bg-background p-1 shadow-md',
-			up ? 'right-0 bottom-full mb-1' : 'left-0 top-full mt-1',
+			up ? 'right-0 bottom-full mb-1' : cn('top-full mt-1', end ? 'right-0' : 'left-0'),
 		)}
 	>
 		{locales.map((l) => (
