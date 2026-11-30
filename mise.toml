@@ -1,0 +1,7 @@
+# Pins the toolchain so every dev machine uses the same versions.
+# Setup: see "Development setup" in README.md.
+[tools]
+# same node version as .nvmrc and "engines" in package.json
+node = "22.22.0"
+# keep in sync with "packageManager" in package.json
+pnpm = "10.34.9"

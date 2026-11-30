@@ -1,4 +1,96 @@
-This is a [TinaCMS](https://tina.io/) starter project.
+![Vercel Deploy](https://deploy-badge.vercel.app/vercel/light-in-asia-tina-astra?name=Vercel)
+
+# Light in Asia - a TinaCMS Astro Site with Internationalization
+
+![Light in Asia site](Light-in-Asia-Site.png)
+
+## TinaCMS Astro Starter Internationalized 🦙
+
+- Sister project (Next.js + next-intl): https://github.com/liawagner/light-in-asia-site
+- See internationalization of the Next.js starter: https://github.com/liawagner/tina-cloud-starter-intl
+
+This site extends the official [TinaCMS Astro starter](https://github.com/tinacms/tina-astro-starter) with internationalization based on Astro's built-in i18n routing. It has a language switcher, and live visual editing works in every language.
+
+Using this project:
+
+- Existing projects: Follow [this guide](INTERNATIONALIZATION.md) to add internationalization to an unmodified TinaCMS Astro starter
+- Reference: Use the [documented changes](INTERNATIONALIZATION.md) to extend internationalization to additional site components
+
+Key Features:
+
+- Multi-language content management (English and German) with live visual editing
+- Dynamic language switching with URL-based routing (`/en/…`, `/de/…`) and browser-language redirect
+- Localized pages, blog posts, global config and UI strings
+- Light in Asia page blocks: Hero 2 (banner), Content 2 (two columns) and Image + Content
+- SEO-optimized with `hreflang` alternates, a localized sitemap and one RSS feed per locale
+- Prerendered static pages, deployable to Vercel (adapter auto-detected)
+
+Whether you're starting fresh or adapting an existing TinaCMS Astro site, the [documentation](INTERNATIONALIZATION.md) gives both implementation guidance and architectural insights for building multilingual content experiences.
+
+**[Step-by-step instructions for internationalization of TinaCMS with Astro i18n routing](INTERNATIONALIZATION.md)**
+
+---
+
+## Development setup
+
+The toolchain (Node 22.22 and pnpm 10.34) is pinned in [mise.toml](mise.toml), so every developer, and CI, runs the same versions. [mise](https://mise.jdx.dev) installs and switches them automatically per project.
+
+### 1. Clone the repository
+
+```sh
+git clone git@github.com:liawagner/light-in-asia-tina-astra.git
+cd light-in-asia-tina-astra
+```
+
+### 2. Install mise
+
+```sh
+curl https://mise.run | sh
+```
+
+### 3. Activate mise in your shell
+
+Activation puts the pinned `node` and `pnpm` on your `PATH` whenever you are inside the project. Add the line for your shell, then open a new terminal.
+
+```sh
+# zsh (macOS)
+echo 'eval "$(~/.local/bin/mise activate zsh)"' >> ~/.zshrc
+
+# bash (Linux)
+echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
+```
+
+### 4. Install the tools and dependencies
+
+```sh
+mise install     # installs the Node and pnpm versions from mise.toml
+pnpm install     # installs the project's dependencies
+```
+
+Check that it worked:
+
+```sh
+node -v    # v22.22.x
+pnpm -v    # 10.34.9
+```
+
+### 5. Run the site
+
+```sh
+pnpm dev
+```
+
+The site runs at http://localhost:4321 (it redirects to `/en/` or `/de/`), and the TinaCMS editor at http://localhost:4321/admin/. To build without TinaCloud, run `pnpm build:local`. Copy `.env.example` to `.env` and fill in the Tina values (`PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN`) if you want to connect to TinaCloud instead of editing local content, and set `SITE_URL` to the production URL.
+
+To change a pinned version, edit `mise.toml`. For Node, also update `.nvmrc` and `engines` in `package.json`. For pnpm, also update `packageManager` in `package.json`.
+
+Also check the Node version in Vercel Project Settings > Build and Deployment.
+
+---
+
+## Original Tina Astro Starter README
+
+This is an [TinaCMS](https://tina.io/) starter project.
 
 Edit your site visually in the browser, ship it as fast static HTML.
 
