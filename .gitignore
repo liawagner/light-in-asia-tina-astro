@@ -53,11 +53,11 @@ node_modules/
 # Astro
 .astro
 
-# TODO: After scaffolding from this template, DELETE the block below so your
-# chosen lockfile (we recommend pnpm-lock.yaml) is committed. See README → "Commit your lockfile".
 # Package Manager Lock Files
+# This project uses pnpm: pnpm-lock.yaml is committed so every install
+# (local, CI, Vercel) gets the same versions. Other managers' lockfiles
+# stay ignored so an accidental `npm install` can't add a second one.
 package-lock.json
-pnpm-lock.yaml
 yarn.lock
 .yarn/cache
 bun.lockb
