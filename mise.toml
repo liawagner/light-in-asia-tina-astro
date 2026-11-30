@@ -6,3 +6,4 @@ node = "24"
 # keep in sync with "packageManager" in package.json
 pnpm = "10.34.9"
 vercel = "latest"   
+gh = "latest"
