@@ -21,6 +21,7 @@ Adapted from the sister project's `CLAUDE.md` (`../light-in-asia-site`, Next.js 
 - The toolchain is pinned in [mise.toml](mise.toml): `node` 24, `pnpm` 10.34.9, `vercel`, `gh`. Use these tools (`pnpm`, never `npm`/`yarn`; `gh` for GitHub; `vercel` for the Vercel project).
 - If you need an additional tool, install it via mise (`mise use <tool>`, which adds it to `mise.toml`). If it isn't available in mise, ask.
 - When changing a pinned version: Node also in `.nvmrc` and `engines` in `package.json` (and Vercel Project Settings); pnpm also in `packageManager` in `package.json`.
+- Recommended VS Code extensions (Astro, ESLint, MDX, Claude Code) are listed in [.vscode/extensions.json](.vscode/extensions.json). Add new ones there when the project starts depending on them.
 
 ### Documentation
 
@@ -91,6 +92,8 @@ pnpm dev            # tinacms dev + astro dev → http://localhost:4321, editor 
 pnpm build:local    # Tina build from local content, no TinaCloud keys needed, then astro build
 pnpm build          # Needs PUBLIC_TINA_CLIENT_ID and TINA_TOKEN (fails fast with ERR_MISSING_CLOUD_CREDS)
 pnpm astro check    # Type-check .astro and .ts files
+pnpm lint           # ESLint (eslint.config.mjs): JS/TS, Astro and accessibility rules
+pnpm lint:fix       # ESLint with auto-fix
 pnpm preview        # Or: node ./dist/server/entry.mjs
 ```
 
@@ -99,11 +102,19 @@ While `pnpm dev` holds port 9000, test a production build with `pnpm astro build
 ### Checks before committing
 
 ```bash
+pnpm lint
 pnpm astro check
 pnpm build:local
 ```
 
-There is no lint script. Also test the change in both locales (`/en/…`, `/de/…`) and in visual editing (`pnpm dev`, then `/admin`).
+Also test the change in both locales (`/en/…`, `/de/…`) and in visual editing (`pnpm dev`, then `/admin`).
+
+### Linting
+
+[eslint.config.mjs](eslint.config.mjs) is a flat config built from `@eslint/js` recommended, `typescript-eslint` recommended, and `eslint-plugin-astro` (Astro's recommended plugin) with its `recommended` and `jsx-a11y-recommended` (accessibility) configs. Node globals apply to `*.mjs` and `tina/**/*.ts`. Build output, `tina/__generated__/`, `public/admin/` and `.agents/` are ignored.
+
+- Fix lint errors in code you touch; don't silence rules with `eslint-disable` without saying why in the comment.
+- `eslint-plugin-jsx-a11y` 6.10 declares peer support only up to ESLint 9, but works with ESLint 10 here (pnpm prints a peer warning on install). Recheck when either is upgraded.
 
 ## Rules specific to this repo
 
@@ -237,7 +248,20 @@ Tailwind classes stored as content (e.g. section backgrounds) must appear litera
 - Add a component: `npm_config_ignore_workspace_root_check=true pnpm exec bejamas add <name>`. Components land in `src/components/ui/<name>/` and import `@/lib/utils`, which needs the `@/*` → `./src/*` path alias in `tsconfig.json`. Don't edit them; put parity overrides at the call site.
 - ⚠️ `bejamas init` on this site replaced the `:root`/`.dark` theme tokens in `global.css`, removed `@fontsource-variable/inter` and `@iconify-json/tabler` from `package.json`, and swapped the font config. Review its diff and revert all of that; only keep the `tw-animate-css` and `bejamas/tailwind.css` imports.
 - `src/lib/cn.ts` and bejamas' `src/lib/utils.ts` are duplicates; merge them once the migration is done.
-- The `migrate-react-sites` skill (from bejamas/ui, in `../.agents/skills/`) has scripts to measure pixel parity against the Next.js site.
+- The `migrate-react-sites` skill (from bejamas/ui, in `.agents/skills/`) covers restyling an Astro site with bejamas/ui in place ("Astro source" workflow), bejamas known issues, and scripts to measure pixel parity.
+
+## Claude Code files
+
+| File | Shared? | Purpose |
+|---|---|---|
+| `CLAUDE.md` | committed | Project instructions and insights for every assistant session. Put lasting project knowledge here. |
+| `.claude/settings.json` | committed | Shared permissions: lint/check/build and read-only git are allowed, `git commit`/`git push` always ask. |
+| `.claude/settings.local.json` | git-ignored | Personal permission overrides. |
+| `CLAUDE.local.md` | git-ignored | Personal notes and preferences. |
+| `.agents/skills/<name>/` | committed | Agent skills (cross-tool location), installed with the `skills` CLI and pinned in `skills-lock.json`. |
+| `.claude/skills/<name>` | committed | Symlinks to `.agents/skills/<name>`, so Claude Code finds the skills. |
+
+Claude Code's automatic memory is per user (in `~/.claude/projects/…`) and keyed by the folder a session starts in: start sessions in this folder.
 
 ## Image optimization
 
@@ -299,7 +323,7 @@ const locale = Astro.currentLocale;
 - [ ] New UI strings exist in `en` and `de` in `src/i18n/ui.ts`
 - [ ] New content exists for every locale that should show it
 - [ ] CMS images use `CmsImage`
-- [ ] `pnpm astro check` and `pnpm build:local` pass
+- [ ] `pnpm lint`, `pnpm astro check` and `pnpm build:local` pass
 - [ ] Tested in both locales and in visual editing (`pnpm dev`, then `/admin`)
 - [ ] CHANGELOG.md entry added; commit message provided; nothing committed or pushed without asking
 
@@ -325,6 +349,12 @@ const locale = Astro.currentLocale;
 - For AI tools: https://tina.io/llms.txt
 - `@tinacms/astro` README: https://github.com/tinacms/tinacms/blob/main/packages/@tinacms/astro/README.md
 - Upstream starter: https://github.com/tinacms/tina-astro-starter
+
+**Linting**
+- ESLint: https://eslint.org/docs/latest/
+- eslint-plugin-astro: https://ota-meshi.github.io/eslint-plugin-astro/
+- Astro editor setup (linting): https://docs.astro.build/en/editor-setup/
+- typescript-eslint: https://typescript-eslint.io
 
 **Other**
 - bejamas/ui: https://ui.bejamas.com/docs
