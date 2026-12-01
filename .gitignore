@@ -12,6 +12,10 @@ lerna-debug.log*
 .impeccable
 .prototools
 
+# Claude Code: personal settings and notes (shared ones are .claude/settings.json and CLAUDE.md)
+.claude/settings.local.json
+CLAUDE.local.md
+
 # TinaCMS generated output (also covered by tina/.gitignore)
 tina/__generated__
 

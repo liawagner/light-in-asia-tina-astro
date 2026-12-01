@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "migrate-react-sites": {
+      "source": "bejamas/ui",
+      "commit": "efdae3c3d2576149b3c1db3631473ad2a1f09f04",
+      "sourceType": "github",
+      "skillPath": "skills/migrate-react-sites/SKILL.md",
+      "computedHash": "853b3b123d006cf2befb762d1df852d2a6b6859339e488c52411a8d598bd419c"
+    }
+  }
+}

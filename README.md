@@ -75,6 +75,8 @@ node -v    # v24.x
 pnpm -v    # 10.34.9
 ```
 
+In VS Code, accept the prompt to install the recommended extensions (Astro, ESLint, MDX, Claude Code), or run **Extensions: Show Recommended Extensions**. They are listed in [.vscode/extensions.json](.vscode/extensions.json).
+
 ### 5. Run the site
 
 ```sh
@@ -82,6 +84,14 @@ pnpm dev
 ```
 
 The site runs at http://localhost:4321 (it redirects to `/en/` or `/de/`), and the TinaCMS editor at http://localhost:4321/admin/. To build without TinaCloud, run `pnpm build:local`. Copy `.env.example` to `.env` and fill in the Tina values (`PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN`) if you want to connect to TinaCloud instead of editing local content, and set `SITE_URL` to the production URL.
+
+### 6. Check your changes
+
+```sh
+pnpm lint          # ESLint: JS/TS, Astro and accessibility rules (pnpm lint:fix to auto-fix)
+pnpm astro check   # type-check
+pnpm build:local   # full build without TinaCloud
+```
 
 To change a pinned version, edit `mise.toml`. For Node, also update `.nvmrc` and `engines` in `package.json`. For pnpm, also update `packageManager` in `package.json`.
 
