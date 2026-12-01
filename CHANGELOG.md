@@ -4,3 +4,4 @@
 - 2026-12-01 Add CHANGELOG.md and working rules: minimal changes, CSS before client JS, mise tools, feature branches, no commits without asking
 - 2026-12-01 Add ESLint (flat config with typescript-eslint and eslint-plugin-astro incl. a11y rules), `pnpm lint` scripts, VS Code extension recommendations
 - 2026-12-01 Add shared .claude/settings.json and move the bejamas migrate-react-sites skill and skills-lock.json into the project
+- 2026-12-01 Fix the 3 ESLint errors: unused catch binding in BaseHead, `any` casts in CodeBlock and YouTubeFacade replaced with real types

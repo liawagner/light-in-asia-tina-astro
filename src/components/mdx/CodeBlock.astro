@@ -1,5 +1,6 @@
 ---
 import { Code } from 'astro:components';
+import type { ComponentProps } from 'astro/types';
 
 interface Props {
   value?: string;
@@ -8,4 +9,4 @@ interface Props {
 
 const { value = '', lang } = Astro.props;
 ---
-<Code code={value} lang={(lang as any) || 'plaintext'} />
+<Code code={value} lang={(lang as ComponentProps<typeof Code>['lang']) || 'plaintext'} />

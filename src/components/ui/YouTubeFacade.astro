@@ -20,7 +20,7 @@ const { id, params = '' } = Astro.props;
 // (1280×720) only exists if the uploader provided an HD thumbnail; it 404s
 // otherwise, so fall back to hqdefault (always present). The fetch is cached per
 // id to avoid re-probing the same video across multiple instances.
-const posterCache = ((globalThis as any).__ytPosterCache ??= new Map<string, Promise<string>>());
+const posterCache = ((globalThis as typeof globalThis & { __ytPosterCache?: Map<string, Promise<string>> }).__ytPosterCache ??= new Map<string, Promise<string>>());
 async function bestPoster(videoId: string): Promise<string> {
 	const hd = `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
 	const sd = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
