@@ -172,6 +172,8 @@ This site deploys to [Vercel](https://vercel.com). Every content page is prerend
 
 Set `SITE_URL` to your production URL — it feeds the sitemap, RSS, and OpenGraph tags; see `.env.example`. If it is not set, Vercel's production URL is used.
 
+Production runs at https://lightinasia.org (DNS on Vercel). The apex is the primary domain; `www.lightinasia.org` 308-redirects to it, and `SITE_URL` in Vercel is `https://lightinasia.org`.
+
 ### Before your first deploy: TinaCloud credentials
 
 The default `pnpm build` compiles the CMS against TinaCloud, so it needs your project credentials. Without them it fails fast with `ERR_MISSING_CLOUD_CREDS`. Create a project at [app.tina.io](https://app.tina.io), then set `PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN` (see `.env.example`) in your host's environment variables.
